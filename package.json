@@ -17,7 +17,11 @@
     "fixtures:lotofacil": "node tools/carga-historica/executar-ts.cjs tools/carga-historica/src/main.ts --loteria lotofacil --planilha Lotofacil.xlsx --exportar-fixture tools/fixtures/lotofacil-3807.json",
     "gerar:cliente": "node tools/carga-historica/executar-ts.cjs apps/api/scripts/gerar-cliente.ts",
     "prisma:nova-migracao": "prisma migrate dev",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "cf:build": "nx build app --configuration=production",
+    "cf:deploy": "wrangler deploy -c apps/worker/wrangler.jsonc",
+    "cf:semear": "node tools/cloudflare/semear.mjs",
+    "cf:tipos": "tsc -p apps/worker/tsconfig.json"
   },
   "private": true,
   "devDependencies": {
@@ -27,6 +31,7 @@
     "@angular/cli": "22.1.9",
     "@angular/compiler-cli": "22.1.8",
     "@angular/language-service": "22.1.8",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@eslint/js": "9.39.5",
     "@nestjs/schematics": "11.1.0",
     "@nestjs/testing": "11.2.7",
@@ -74,7 +79,8 @@
     "typescript-eslint": "8.71.2",
     "webpack": "5.110.3",
     "webpack-cli": "7.2.3",
-    "webpack-dev-server": "5.2.6"
+    "webpack-dev-server": "5.2.6",
+    "wrangler": "^4.176.0"
   },
   "dependencies": {
     "@angular/common": "22.1.8",
@@ -114,7 +120,8 @@
       "prisma",
       "@prisma/engines",
       "@prisma/client",
-      "@scarf/scarf"
+      "@scarf/scarf",
+      "workerd"
     ]
   }
 }

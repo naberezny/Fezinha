@@ -1,0 +1,19 @@
+// Fezinha na Cloudflare (plano gratuito). Ver apps/worker/README.md.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "fezinha",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // Build de produção do app Angular (pnpm cf:build). Rotas do app caem no index.html.
+  "assets": {
+    "directory": "../../dist/apps/app/browser",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/loterias", "/loterias/*", "/saude"]
+  },
+  "kv_namespaces": [{ "binding": "DADOS", "id": "3eb54481d6d94fdca82db73a21c1b4e9" }],
+  // A cada 10 min; o Worker só consulta a Caixa quando o estado está vencido (24 h ou depois do horário do sorteio).
+  "triggers": { "crons": ["*/10 * * * *"] }
+}
