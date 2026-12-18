@@ -9,6 +9,7 @@
 - Ritmo das dezenas (tabela em Estatísticas) e aba Teste das estratégias (19/10): nos resultados reais nenhuma estratégia, incluindo o "ritmo" de cada dezena, sai do acaso. Detalhes: `docs/03-checklist-testes.md` seção K e seções 4.2, 4.5 e 6.6 da especificação.
 - Composição dos concursos (painel em Estatísticas) e Mista com barra "mais ou menos frequentes" (20/10): ver seção L do checklist.
 - Produção (20/10): docker compose em `deploy/` (ver `deploy/README.md`), na VPS Contabo `37.60.236.219` (aaPanel; acesso `ssh fezinha-vps`), código em `/opt/fezinha/src`, segredos em `/opt/fezinha/src/deploy/.env`. Aberto em http://37.60.236.219:8095 (`ENDERECO_WEB=0.0.0.0`, sem HTTPS). A VPS fica na França e a Caixa devolve 403 para ela: os concursos novos não entram até `CAIXA_PROXY` apontar para um proxy no Brasil.
+- Cloudflare (18/12): o app roda 100% no plano gratuito da Cloudflare em https://fezinha.joao-paulo-n.workers.dev — Worker `apps/worker` (substitui NestJS + PostgreSQL nas 3 rotas que o app usa) + Workers KV + Cron Trigger a cada 10 min. A Caixa responde à Cloudflare, então a sincronização funciona sem proxy no Brasil. Ver `apps/worker/README.md`.
 - Último gate (20/10, Jest direto): 871 testes verdes (api 185, app 309, core 200, ui 95, mega-sena 45, lotomania 16, lotofacil 10, comum 6, contratos 5); lint sem erros; build de api e app ok.
 
 ## Decisões fechadas
